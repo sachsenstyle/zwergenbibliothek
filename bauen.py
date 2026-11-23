@@ -121,7 +121,7 @@ def buch_kachel(b, r, start=False):
 
 
 def buecher_grid(liste, r, start=False, eng=False):
-    klasse = "kacheln eng" if eng else "kacheln"
+    klasse = "kacheln buecher eng" if eng else "kacheln buecher"
     return f'<div class="{klasse}">' + "".join(buch_kachel(b, r, start) for b in liste) + "</div>"
 
 
