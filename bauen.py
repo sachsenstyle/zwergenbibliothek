@@ -116,7 +116,7 @@ def kachel(href, bild, titel, text, r, eng=False, buchbild=False):
 
 
 def buch_kachel(b, r, start=False):
-    bild = lokal(b["start_cover"]) if start and b.get("start_cover") else lokal(b["cover"])
+    bild = lokal(b["cover"])  # überall dieselben Buchbilder (start_cover war schlecht zugeschnitten)
     return kachel(buch_link(b, r), bild, b["titel"], "" if start else b["kurz"], r, buchbild=True)
 
 

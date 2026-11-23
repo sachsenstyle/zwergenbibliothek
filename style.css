@@ -193,7 +193,7 @@ a:hover { color: var(--hover); }
 a.kachel:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(60, 60, 30, .14); color: inherit; }
 .kachel img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
 /* Buchcover: immer gleich groß, nie abgeschnitten */
-.kachel .buchbild { aspect-ratio: 3 / 4; object-fit: contain; padding: .8rem; background: #f3f1e6; }
+.kachel .buchbild { aspect-ratio: 1 / 1; object-fit: contain; background: #f3f1e6; }
 /* Bücher-Raster: feste Spaltenbreite, ein einzelnes Buch wird nicht riesig */
 .kacheln.buecher { grid-template-columns: repeat(auto-fill, minmax(200px, 240px)); justify-content: start; }
 .kachel-text { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
