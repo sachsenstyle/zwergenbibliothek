@@ -10,6 +10,7 @@ import json
 import os
 import re
 
+from quizfragen import FESTQUIZ
 from daten import BUECHER, lokal
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -427,12 +428,27 @@ def baue_quiz():
     }
     daten = json.dumps(ergebnisse, ensure_ascii=False).replace("</", "<\\/")
     inhalt = """<p class="lead">Fünf kurze Fragen – und die Zwergenbibliothek verrät dir, welches Buch gerade zu dir passt.</p>
+<p class="festquiz-wahl"><a class="button" href="weihnachtsquiz.html">🎄 Weihnachtsquiz</a> <a class="button" href="silvesterquiz.html">🥂 Silvester- und Neujahrsquiz</a></p>
 <div class="quiz" id="quiz" aria-live="polite">
   <noscript><p class="meldung">Für das Quiz wird JavaScript benötigt. Du kannst stattdessen direkt in der Bibliothek stöbern: <a href="index.html">zur Startseite</a>.</p></noscript>
 </div>"""
     skript = f'<script>window.QUIZ_ERGEBNISSE = {daten};</script>\n<script src="quiz.js"></script>\n'
     seite("quiz.html", "Quiz-Seite", "Welches Buch passt heute zu dir? Fünf kurze Fragen, ein Buchtipp aus der Zwergenbibliothek.",
           inhalt, h1="Welches Buch passt heute zu dir?", fuss_extra=skript)
+
+
+def baue_festquiz():
+    for q in FESTQUIZ:
+        buecher = [{"titel": BUCH[s]["titel"], "link": buch_link(BUCH[s], ""), "cover": lokal(BUCH[s]["cover"])}
+                   for s in q["buecher"]]
+        daten = {"fragen": q["fragen"], "stufen": q["stufen"], "buecher": buecher}
+        daten = json.dumps(daten, ensure_ascii=False).replace("</", "<\\/")
+        inhalt = f"""<p class="lead">{E(q["einleitung"])}</p>
+<div class="quiz" id="quiz" aria-live="polite">
+  <noscript><p class="meldung">Für das Quiz wird JavaScript benötigt. Du kannst stattdessen direkt in der Bibliothek stöbern: <a href="index.html">zur Startseite</a>.</p></noscript>
+</div>"""
+        skript = f'<script>window.FESTQUIZ = {daten};</script>\n<script src="festquiz.js"></script>\n'
+        seite(q["datei"], q["titel"], q["beschreibung"], inhalt, h1=q["h1"], aktiv="quiz.html", fuss_extra=skript)
 
 
 if __name__ == "__main__":
@@ -444,5 +460,6 @@ if __name__ == "__main__":
     baue_ueber_mich()
     baue_recht()
     baue_quiz()
+    baue_festquiz()
     baue_404()
     print("Fertig – Seiten gebaut.")

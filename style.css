@@ -253,7 +253,7 @@ a.kachel:hover .mehr { color: var(--hover); }
 .quiz-fortschritt span { display: block; height: 100%; background: var(--olive-hell); transition: width .25s ease; }
 .quiz-zaehler { font-size: .9rem; color: var(--text-leise); margin: 0 0 1.4rem; }
 .quiz-frage { font-family: var(--schrift-titel); font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.35; margin: 0 0 1.2rem; color: #151515; }
-.quiz-antworten { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.inhalt .quiz-antworten { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
 .quiz-antwort {
   display: block; width: 100%; text-align: left;
   padding: 1rem 1.2rem;
@@ -271,6 +271,12 @@ a.kachel:hover .mehr { color: var(--hover); }
 .quiz-aktionen { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-top: 1.6rem; }
 .quiz-neu { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--olive); text-decoration: underline; cursor: pointer; }
 .quiz-neu:hover { color: var(--hover); }
+.quiz-antwort:disabled { cursor: default; }
+.quiz-antwort.richtig, .quiz-antwort.richtig:hover { border-color: #017e56; background: #e3f4ec; font-weight: 700; }
+.quiz-antwort.falsch, .quiz-antwort.falsch:hover { border-color: #a3362b; background: #fbe9e7; }
+.quiz-erklaerung { margin: 1.2rem 0 1rem; }
+.quiz-weiter { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.festquiz-wahl { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0 0 1.8rem; }
 
 /* ---------- Fußbereich ---------- */
 .fuss { background: var(--dunkel); color: rgba(255, 255, 255, .62); text-align: center; padding: 2.2rem 1rem 2.6rem; font-size: .92rem; line-height: 1.8; }
